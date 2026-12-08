@@ -4,9 +4,10 @@ server:
 spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:5432/ousl_lab_db
-    username: ${DB_USER:postgres}
-    password: ${DB_PASS:OuslCloudPass2026!}
+    username: ${DB_USER}       
+    password: ${DB_PASS}       
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
       ddl-auto: update

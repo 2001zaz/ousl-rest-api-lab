@@ -55,7 +55,7 @@ jobs:
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
-          docker tag lab-rest-api-springboot-app:${{ github.sha }} $ECR_REGISTRY/lab-rest-api-springboot-app::${{ github.sha }}
+          docker tag lab-rest-api-springboot-app:${{ github.sha }} $ECR_REGISTRY/lab-rest-api-springboot-app:${{ github.sha }}
           docker tag lab-rest-api-springboot-app:${{ github.sha }} $ECR_REGISTRY/lab-rest-api-springboot-app:latest
           docker push $ECR_REGISTRY/lab-rest-api-springboot-app:${{ github.sha }}
           docker push $ECR_REGISTRY/lab-rest-api-springboot-app:latest

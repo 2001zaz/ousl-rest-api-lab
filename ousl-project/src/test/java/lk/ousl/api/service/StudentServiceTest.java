@@ -134,4 +134,41 @@ class StudentServiceTest {
 
         assertThrows(ResourceNotFoundException.class, () -> studentService.deleteStudent(99L));
     }
+
+    @Test
+    void updateStudent_duplicateStudentNumberDifferentOwner_throws() {
+        Student other = new Student(2L, "S001", "Bob Perera", "bob@example.com", "Mathematics");
+
+        when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
+        when(studentRepository.findByStudentNumber("S001")).thenReturn(Optional.of(other));
+
+        assertThrows(DuplicateResourceException.class, () -> studentService.updateStudent(1L, request));
+    }
+
+    @Test
+    void updateStudent_duplicateEmailDifferentOwner_throws() {
+        Student other = new Student(2L, "S999", "Bob Perera", "alice@example.com", "Mathematics");
+
+        when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
+        when(studentRepository.findByStudentNumber("S001")).thenReturn(Optional.of(student));
+        when(studentRepository.findByEmail("alice@example.com")).thenReturn(Optional.of(other));
+
+        assertThrows(DuplicateResourceException.class, () -> studentService.updateStudent(1L, request));
+    }
+
+    @Test
+    void updateStudent_existingEmailOwnedBySameStudent_succeeds() {
+        StudentRequest update = new StudentRequest("S001", "Alice Updated", "alice@example.com", "Software Engineering");
+        Student updated = new Student(1L, "S001", "Alice Updated", "alice@example.com", "Software Engineering");
+
+        when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
+        when(studentRepository.findByStudentNumber("S001")).thenReturn(Optional.of(student));
+        when(studentRepository.findByEmail("alice@example.com")).thenReturn(Optional.of(student));
+        when(studentRepository.save(any(Student.class))).thenReturn(updated);
+
+        StudentResponse response = studentService.updateStudent(1L, update);
+
+        assertEquals("Alice Updated", response.getFullName());
+        assertEquals("Software Engineering", response.getCourse());
+    }
 }

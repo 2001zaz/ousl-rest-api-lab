@@ -29,6 +29,14 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=ousl-rest-api-lab
 
+      - name: Check JaCoCo Coverage Report
+        run: |
+          echo "Checking JaCoCo report..."
+          ls -lah target/site/jacoco/
+
+      - name: Build Container
+        run: docker build -t lab-rest-api-springboot-app:${{ github.sha }} .
+
       - name: Build Container
         run: docker build -t lab-rest-api-springboot-app:${{ github.sha }} .
 
